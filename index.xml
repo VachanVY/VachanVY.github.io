@@ -34,5 +34,12 @@
 				<guid>https://vachanvy.github.io/posts/neuroforge/</guid>
 				<description></description>
 			</item>
+			<item>
+				<title>About Me</title>
+				<link>https://vachanvy.github.io/about/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>https://vachanvy.github.io/about/</guid>
+				<description>&lt;p&gt;I like deep learning and low-level systems programming.&lt;/p&gt;</description>
+			</item>
 	</channel>
 </rss>

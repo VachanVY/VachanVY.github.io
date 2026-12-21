@@ -63,21 +63,21 @@ RBP register (64-bit Base Pointer) points to the base of the current caller&rsqu
 <!-- explain eax and rax register -->
 <p>The RAX register is a register used to store return values from functions. The lower 32 bits of RAX is called EAX. When a function returns an 32-bit integer value, it is typically placed in the EAX register.</p>
 <!-- write function prologue and epilogue || explain it -->
-<p><img src="image.png" alt="alt text"></p>
+<p><img src="/posts/asmfunccalls/image.png" alt="alt text"></p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-asm" data-lang="asm"><span style="display:flex;"><span>    <span style="color:#75715e">// function prologue
 </span></span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">pushq</span> %rbp
 </span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">movq</span> %rsp, %rbp
 </span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">subq</span> <span style="color:#66d9ef">$8</span>, %rsp
-</span></span></code></pre></div><p><img src="image-1.png" alt="alt text">
-<img src="image-2.png" alt="alt text"></p>
+</span></span></code></pre></div><p><img src="/posts/asmfunccalls/image-1.png" alt="alt text">
+<img src="/posts/asmfunccalls/image-2.png" alt="alt text"></p>
 <p><code>subq $8, %rsp</code>: The stack frame now has 8 bytes of space allocated for local and temporary variables
-<img src="image-6.png" alt="alt text"></p>
+<img src="/posts/asmfunccalls/image-6.png" alt="alt text"></p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-asm" data-lang="asm"><span style="display:flex;"><span>    <span style="color:#75715e">// function epilogue
 </span></span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">movq</span> %rbp, %rsp
 </span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">popq</span> %rbp
 </span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">ret</span>
-</span></span></code></pre></div><p><img src="image-4.png" alt="alt text">
-<img src="image-7.png" alt="alt text"></p>
+</span></span></code></pre></div><p><img src="/posts/asmfunccalls/image-4.png" alt="alt text">
+<img src="/posts/asmfunccalls/image-7.png" alt="alt text"></p>
 <h1 id="getting-deeper">Getting Deeper</h1>
 <!-- then explain this program -->
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-C" data-lang="C"><span style="display:flex;"><span><span style="color:#75715e">// callee: getting called by other func `bar`
@@ -190,17 +190,17 @@ RBP register (64-bit Base Pointer) points to the base of the current caller&rsqu
 <!-- before function call, stack -->
 <ul>
 <li><code>|$$$$$$|</code> Before calling <code>foo</code> from <code>bar</code>:
-<img src="image-8.png" alt="alt text"></li>
+<img src="/posts/asmfunccalls/image-8.png" alt="alt text"></li>
 </ul>
 <!-- before the "# do the actual work" line, stack -->
 <ul>
 <li><code>|$$$$$$|</code> Inside <code>foo</code>, just before performing the addition <code>a + h</code>:
-<img src="image-9.png" alt="alt text"></li>
+<img src="/posts/asmfunccalls/image-9.png" alt="alt text"></li>
 </ul>
 <!-- after function call, stack -->
 <ul>
 <li><code>|$$$$$$|</code> After <code>foo</code> has returned to <code>bar</code>:
-<img src="image-10.png" alt="alt text"></li>
+<img src="/posts/asmfunccalls/image-10.png" alt="alt text"></li>
 </ul>
 
 </main>
